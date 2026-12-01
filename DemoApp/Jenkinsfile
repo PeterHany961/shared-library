@@ -1,0 +1,23 @@
+@Library('my-shared-library') _
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build App') {
+            steps {
+                BuildApp()
+            }
+        }
+        stage('Build & Push Image') {
+            steps {
+                BuildImage('peter2976/demo-app', "${env.BUILD_NUMBER}", 'dockerhub-creds')
+            }
+        }
+        stage('Deploy App') {
+            steps {
+                DeployApp('peter2976/demo-app', "${env.BUILD_NUMBER}", 'demo-app', '8080:8080')
+            }
+        }
+    }
+}
