@@ -3,7 +3,8 @@
 pipeline {
     agent {
         kubernetes {
-            label 'maven-docker'
+            inheritFrom 'maven-docker'
+            defaultContainer 'maven'
         }
     }
 
