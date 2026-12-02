@@ -21,7 +21,7 @@ pipeline {
         }
         stage('Deploy App') {
             steps {
-                DeployApp('peter2976/demo-app', "${env.BUILD_NUMBER}", 'demo-app', '8080:8080')
+                DeployOnK8s('peter2976/demo-app', "${env.BUILD_NUMBER}", 'demo-app', '8080:8080')
             }
         }
     }
